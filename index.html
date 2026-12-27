@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Mynthos Inception Game</title>
+    <meta
+      name="description"
+      content="Jeu de fuite 3D dans le navigateur : vole le Mynthos Paradise et échappe à Mynthos dans son palais-labyrinthe."
+    />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@500;700&family=Forum&display=swap"
+    />
+  </head>
+  <body>
+    <canvas id="scene" aria-label="Le complexe de Mynthos en 3D"></canvas>
+    <div id="vignette"></div>
+    <div id="danger"></div>
+    <!-- Écran d'accueil -->
+    <main id="start-screen" class="screen">
+      <h1>Mynthos<small>Inception Game</small></h1>
+      <p id="intro-text">
+        Au cœur de son complexe, Mynthos dort près du Paradise. Vole-le, éveille les trois sceaux,
+        puis franchis la grande porte avant qu'il ne te rattrape. Ne traîne pas : plus tu tardes,
+        plus sa rage monte.
+      </p>
+      <dl id="controls-list">
+        <dt>ZQSD ou flèches</dt>
+        <dd>se déplacer</dd>
+        <dt>Souris</dt>
+        <dd>tourner la caméra</dd>
+        <dt>Maj</dt>
+        <dd>sprinter</dd>
+        <dt>Espace</dt>
+        <dd>esquiver (en roulade, casse les jarres : les vertes rendent de l'endurance)</dd>
+        <dt>E</dt>
+        <dd>voler, puis marteler pour éveiller les sceaux</dd>
+        <dt>C</dt>
+        <dd>regarder derrière</dd>
+        <dt>F maintenu</dt>
+        <dd>67 : farmer l'aura, plus vite près de lui</dd>
+        <dt>R</dt>
+        <dd>ulti, quand l'aura est pleine</dd>
+      </dl>
+      <div class="button-row">
+        <button id="start-button">Entrer dans le complexe</button
+        ><button id="voice-button-start" class="secondary"></button
+        ><button id="music-button-start" class="secondary">Musique d'aura-maxxing</button>
+      </div>
+    </main>
+    <!-- Effets plein écran -->
+    <div id="juice-splash"></div>
+    <div class="letterbox top"></div>
+    <div class="letterbox bottom"></div>
+    <!-- Affichage en jeu -->
+    <div id="hud" hidden>
+      <div id="objective" class="display-font">
+        <span id="objective-text"></span>
+        <div id="seal-icons"><i></i><i></i><i></i></div>
+        <div id="rage" hidden>
+          <span>Rage</span>
+          <div><i></i></div>
+        </div>
+      </div>
+      <div id="lives"></div>
+      <button id="pause-button">Pause</button>
+      <div id="danger-arrow" hidden><i></i></div>
+      <div id="toast" class="display-font" aria-live="polite"></div>
+      <div id="action-hint" hidden><b>E</b> Voler le Paradise</div>
+      <div id="score" hidden><small>Score d'aura</small><span>0</span><em></em></div>
+      <div id="countdown" hidden>Effondrement<b></b></div>
+      <div id="maxx-timer" hidden>
+        <span>Aura-maxxing</span>
+        <div><i></i></div>
+      </div>
+      <div id="seal-prompt" hidden>
+        <span><kbd>E</kbd>Martèle !</span>
+        <div><i></i></div>
+      </div>
+      <div id="mynthos-line" class="display-font"></div>
+      <div id="aura-gauge" hidden>
+        <canvas width="96" height="40"></canvas>
+        <div class="bar"><i></i></div>
+        <b>Aura</b><em></em>
+      </div>
+      <div id="juice-label" class="display-font" hidden>Jus mystique</div>
+      <div id="stamina"><i></i></div>
+      <div id="touch-controls" hidden>
+        <div id="touch-stick"><i></i></div>
+        <button class="touch-button" id="touch-roll">Esquive</button
+        ><button class="touch-button" id="touch-steal" hidden>Voler</button
+        ><button class="touch-button" id="touch-press" hidden>Martèle !</button
+        ><button class="touch-button" id="touch-farm">67</button
+        ><button class="touch-button" id="touch-ulti" hidden>Ulti</button>
+      </div>
+    </div>
+    <div id="flash"></div>
+    <!-- Pause -->
+    <section id="pause-screen" class="screen" hidden>
+      <h2>Pause</h2>
+      <button id="resume-button">Reprendre</button><button id="sound-button">Son : oui</button
+      ><button id="voice-button-pause" class="secondary"></button
+      ><button id="music-button-pause" class="secondary">Musique d'aura-maxxing</button>
+    </section>
+    <!-- Choix de la musique d'aura-maxxing -->
+    <div
+      id="music-dialog"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="music-dialog-title"
+      hidden
+    >
+      <div>
+        <h2 id="music-dialog-title">Musique d'aura-maxxing</h2>
+        <p>
+          Choisis un fichier audio sur ton appareil (MP3, M4A, WAV ou OGG). Il se lance quand ton
+          ulti touche Mynthos. Il reste dans ce navigateur : personne d'autre ne le reçoit.
+        </p>
+        <label class="display-font"
+          ><input type="file" id="music-file" accept="audio/*,.mp3,.m4a,.wav,.ogg,.flac" /><span
+            >Choisir un fichier</span
+          ></label
+        >
+        <p id="music-status" aria-live="polite">Pour l'instant : la phonk du jeu.</p>
+        <div class="offset-row" id="music-options" hidden>
+          <label for="music-offset">Démarrer à</label
+          ><input
+            type="number"
+            id="music-offset"
+            min="0"
+            step="0.5"
+            value="0"
+            inputmode="decimal"
+          /><span>secondes</span>
+        </div>
+        <div class="button-row">
+          <button id="music-preview" class="secondary" hidden>Écouter</button
+          ><button id="music-remove" class="secondary" hidden>Retirer</button
+          ><button id="music-close">Fermer</button>
+        </div>
+      </div>
+    </div>
+    <!-- Écran de fin -->
+    <section id="end-screen" class="screen" hidden>
+      <h2 id="end-title"></h2>
+      <div id="end-total"><b>0</b><span></span><mark hidden>Nouveau record</mark></div>
+      <div id="end-breakdown"></div>
+      <p id="end-text"></p>
+      <p id="end-stats"></p>
+      <p id="end-cry" class="display-font" hidden></p>
+      <button id="again-button">Recommencer</button>
+    </section>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

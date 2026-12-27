@@ -1,0 +1,63 @@
+/**
+ * Toutes les répliques de Mynthos, par situation. Répéter une lettre trois fois ou plus allonge le son : « PARADIIISE ».
+ */
+export const DIALOGUES = {
+  wake: ['MON PARADIIISE !!'],
+  run: [
+    'VOLEUUUR !',
+    'RENDS-LE-MOI !',
+    'GRAAAAAH !',
+    'MON PARADIIISE !',
+    'TU NE SORTIRAS PAS !',
+    'JE TE SENS, VERMINE !',
+    'JAMAIS JE NE PERDS !',
+    'MEUUUGNAAAH !',
+  ],
+  charge: ["JE T'ÉCRASE !", 'CHAAARGE !', 'POUR LE PARADISE !'],
+  stun: ['MES COOORNES !', 'GNNNNH… MAUDIT MUR !', 'AAARGH, PAS ENCORE !'],
+  miss: ['RATÉ ?! NOOON !', 'RESTE EN PLAAACE !', "C'EST PAS JUUUSTE !", 'ARRÊTE DE ROULER !'],
+  power: ["TU M'AS FAIT ATTENDRE !!!", 'MA PATIENCE… EST… MOOORTE !!!', 'RAAAAAAAAAAAH !!!'],
+  ssj: [
+    'TROP TARD, VERMINE !',
+    'JE SUIS LA RAGE !',
+    "PLUS RIEN NE M'ARRÊTE !",
+    'MON PARADIIISE !!!',
+  ],
+  power2: ["TU CROYAIS QUE C'ÉTAIT TOUT ?!", 'ENCORE… PLUUUS… LOIN !!!'],
+  power3: ["ET ÇA, C'EST POUR… MON PARADIIISE !!!"],
+  power4: ['LA LUMIÈRE… JE LA DÉVOOORE !!!', "TU VOULAIS DE L'AURA ? EN VOILÀ !!!"],
+  meteor: ['MÉTÉOOORES DE MYNTHOOOS !!!', "QUE LE CIEL T'ÉCRASE !!!"],
+  blast: ['MANGE ÇA !', 'TIENS ! TIENS ! TIENS !', 'DANSE, VERMINE !'],
+  beam1: ['MEUUUH…'],
+  beam2: ['MEUUUH… HA… MÉÉÉ…'],
+  beam3: ['HAAAAAAAAAAA !!!'],
+  awe: ['CETTE… CETTE AURA…', "QU'EST-CE QUE… C'EST QUE ÇA ?!"],
+  aura: ['MES GENOUX… TREMBLENT…', "IMPOSSIBLE… TROP D'AURA !!"],
+  shame: ["… C'ÉTAIT QUOI, ÇA ?", 'MEUHAHAHA ! LA HOOONTE !', 'TU POSES ? DEVANT MOI ?!'],
+  six: ['ARRÊTE ÇA !!', "C'EST QUOI CE GESTE ?!", 'SIX… QUOI ?!'],
+  finale: ['NOOON ! MON COMPLEXE !!!', 'SI JE TOMBE, TU TOMBES AVEC MOI !!!'],
+  abyss: ['MON PARADIIIIIISE…'],
+  back: ['… je… reviendrai… vermine…'],
+  crepe: ['ET UNE CRÊPE, UNE !', 'SUPPLÉMENT VERMINE !', 'MEUHAHAHA ! BIEN PLAT !'],
+  touch: ['HÉ !! PAS TOUCHE !!!', 'MES MAMELLES ?! TU OSES ?!', '… QUOI ?! SACRILÈÈÈGE !'],
+  hit: ['MEUHAHAHA !', 'ALORS, ON FAIBLIT ?', 'ENCORE UN COUP !'],
+  seal: ['NON ! PAS LES SCEAUX !', 'TOUCHE PAS À ÇA !', 'RAAAH, MON COMPLEXE !'],
+  win: ['REVIEEENS !', 'MON PARADIIISE…', 'BOUHOUHOU !', 'GRAAAAAH !'],
+};
+
+// les grands moments parlent toujours ; le reste se tait si Mynthos vient déjà de parler (il grogne à la place)
+export const ALWAYS_SPOKEN = [
+  'wake',
+  'power',
+  'power2',
+  'power3',
+  'power4',
+  'finale',
+  'abyss',
+  'touch',
+  'crepe',
+  'awe',
+  'aura',
+  'meteor',
+  'beam3',
+];

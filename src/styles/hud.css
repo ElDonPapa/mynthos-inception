@@ -1,0 +1,388 @@
+#hud {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+}
+
+#objective {
+  position: absolute;
+  left: 24px;
+  top: 20px;
+  font-size: clamp(20px, 2.6vw, 28px);
+  max-width: min(60vw, 22ch);
+}
+
+#seal-icons {
+  display: flex;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+#seal-icons i {
+  width: 16px;
+  height: 16px;
+  rotate: 45deg;
+  border: 2px solid var(--bone);
+}
+
+#seal-icons i.on {
+  background: var(--para);
+  border-color: var(--para);
+  box-shadow: 0 0 16px var(--para);
+}
+
+#rage {
+  margin-top: 14px;
+  font-size: 17px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+#rage div {
+  width: 130px;
+  height: 8px;
+  background: #1c040b99;
+}
+
+#rage i {
+  display: block;
+  height: 100%;
+  width: 0;
+  background: #ff5a3c;
+}
+
+#rage.hot i {
+  background: #ffd23f;
+}
+
+#rage.hot {
+  color: #ffe27a;
+}
+
+#rage.trembling {
+  animation: blink 0.35s infinite alternate;
+}
+
+@keyframes blink {
+  to {
+    opacity: 0.45;
+  }
+}
+
+#rage span {
+  white-space: nowrap;
+}
+
+#rage.black-form {
+  color: #ff7aa4;
+}
+
+#rage.black-form i {
+  background: linear-gradient(90deg, #12040a, #ff2f6e);
+}
+
+#lives {
+  position: absolute;
+  right: 24px;
+  top: 22px;
+  display: flex;
+  gap: 6px;
+}
+
+#lives svg {
+  width: 36px;
+  height: 30px;
+  fill: var(--bone);
+}
+
+#lives svg.off {
+  fill: none;
+  stroke: var(--bone);
+  opacity: 0.4;
+}
+
+#stamina {
+  position: absolute;
+  left: 50%;
+  bottom: 26px;
+  width: min(300px, 44vw);
+  height: 6px;
+  translate: -50% 0;
+  background: #1c040b99;
+}
+
+#stamina i {
+  display: block;
+  height: 100%;
+  background: var(--bone);
+  margin: 0 auto;
+}
+
+#stamina.low i {
+  background: #ff5a4a;
+}
+
+#action-hint {
+  position: absolute;
+  left: 50%;
+  bottom: 22%;
+  translate: -50% 0;
+  background: #1c040bcc;
+  padding: 8px 18px;
+  white-space: nowrap;
+}
+
+#action-hint b {
+  color: var(--para);
+}
+
+#score {
+  position: absolute;
+  right: 24px;
+  top: 120px;
+  text-align: right;
+  font:
+    400 30px/1 Forum,
+    Georgia,
+    serif;
+  font-variant-numeric: tabular-nums;
+  text-shadow: 0 1px 3px #000;
+}
+
+#score small {
+  display: block;
+  font-size: 17px;
+  margin-bottom: 3px;
+}
+
+#score em {
+  display: block;
+  font-style: normal;
+  font-size: 23px;
+  margin-top: 4px;
+  color: var(--para);
+  transform-origin: right;
+  transition: transform 0.12s;
+}
+
+#score.bump em {
+  transform: scale(1.5);
+}
+
+#countdown {
+  position: absolute;
+  left: 50%;
+  top: 20px;
+  translate: -50% 0;
+  text-align: center;
+  font:
+    400 19px/1.1 Forum,
+    Georgia,
+    serif;
+  text-shadow: 0 1px 3px #000;
+}
+
+#countdown b {
+  display: block;
+  font-weight: 400;
+  font-size: clamp(44px, 7vw, 72px);
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+#countdown.hot b {
+  color: #ff6a50;
+  animation: blink 0.3s infinite alternate;
+}
+
+#maxx-timer {
+  position: absolute;
+  left: 50%;
+  bottom: 64px;
+  translate: -50% 0;
+  width: min(300px, 44vw);
+  text-align: center;
+  font:
+    400 27px/1 Forum,
+    Georgia,
+    serif;
+  color: #fff;
+  text-shadow:
+    0 0 18px #5aa8ff,
+    0 0 6px #5aa8ff,
+    0 1px 3px #000;
+}
+
+#maxx-timer div {
+  height: 4px;
+  margin-top: 7px;
+  background: #1c040b99;
+}
+
+#maxx-timer i {
+  display: block;
+  height: 100%;
+  margin: 0 auto;
+  background: #9fd4ff;
+  box-shadow: 0 0 12px #5aa8ff;
+}
+
+#hud.maxx #mynthos-line {
+  bottom: 112px;
+}
+
+#hud.maxx #juice-label {
+  display: none;
+}
+
+#seal-prompt {
+  position: absolute;
+  left: 50%;
+  bottom: 25%;
+  translate: -50% 0;
+  width: min(320px, 70vw);
+  text-align: center;
+  font:
+    400 23px/1.1 Forum,
+    Georgia,
+    serif;
+  text-shadow: 0 1px 3px #000;
+}
+
+#seal-prompt kbd {
+  display: inline-block;
+  font:
+    700 22px/38px 'Alegreya Sans',
+    sans-serif;
+  width: 40px;
+  height: 40px;
+  background: var(--bone);
+  color: var(--deep);
+  border-radius: 8px;
+  box-shadow: 0 5px 0 #8d7a66;
+  margin-right: 10px;
+  text-shadow: none;
+  animation: key-press 0.26s infinite alternate;
+}
+
+@keyframes key-press {
+  to {
+    transform: translateY(4px);
+    box-shadow: 0 1px 0 #8d7a66;
+  }
+}
+
+#seal-prompt div {
+  height: 14px;
+  margin-top: 12px;
+  background: #1c040bcc;
+  border: 2px solid var(--para);
+}
+
+#seal-prompt i {
+  display: block;
+  height: 100%;
+  width: 0;
+  background: var(--para);
+  box-shadow: 0 0 16px var(--para);
+}
+
+#seal-prompt.hit div {
+  transform: scale(1.05, 1.35);
+  background: #0e5f58;
+}
+
+#mynthos-line {
+  position: absolute;
+  left: 50%;
+  bottom: 64px;
+  translate: -50% 0;
+  width: 92vw;
+  line-height: 1.05;
+  text-align: center;
+  font-size: clamp(24px, 4.2vw, 46px);
+}
+
+#mynthos-line.on {
+  animation: shake 0.45s;
+}
+
+@keyframes shake {
+  0% {
+    transform: scale(1.3) translateX(-12px);
+  }
+  30% {
+    transform: translateX(12px);
+  }
+  60% {
+    transform: translateX(-6px);
+  }
+}
+
+#toast {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 26%;
+  text-align: center;
+  font-size: clamp(28px, 5vw, 56px);
+  color: var(--para);
+  padding: 0 12px;
+}
+
+#danger-arrow {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 0;
+  height: 0;
+}
+
+#danger-arrow i {
+  position: absolute;
+  left: -15px;
+  top: min(-32vh, -130px);
+  border: 15px solid transparent;
+  border-top: 0;
+  border-bottom: 24px solid #ff4a3d;
+}
+
+#pause-button {
+  position: absolute;
+  right: 24px;
+  top: 62px;
+  pointer-events: auto;
+  min-height: 44px;
+  padding: 8px 14px;
+  font-size: 16px;
+  background: #1c040b99;
+  color: var(--bone);
+}
+
+#stamina.flash {
+  height: 11px;
+  outline: 2px solid var(--para);
+  outline-offset: 3px;
+}
+
+#stamina.flash i {
+  background: var(--para);
+  box-shadow: 0 0 18px var(--para);
+}
+
+#stamina.juicy i {
+  background: #b8ff3a;
+  box-shadow: 0 0 14px #b8ff3a;
+}
+
+#juice-label {
+  position: absolute;
+  left: 50%;
+  bottom: 38px;
+  translate: -50% 0;
+  font-size: 17px;
+  color: #d3ff7d;
+  text-align: center;
+  white-space: nowrap;
+}
